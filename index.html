@@ -432,7 +432,7 @@ main,.nav,.rail,#prog{transition:opacity 1.1s ease .15s}html.booting main,html.b
 .tongue span.on{color:#ff6b86;border-color:rgba(255,90,120,.6);background:rgba(255,60,90,.1);box-shadow:0 0 20px rgba(255,60,90,.25)}
 .hold{display:inline-block;margin-left:6px;color:#ff6b86}
 </style>
-<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("calm")==="1")document.documentElement.classList.add("calm");else if(sessionStorage.getItem("booted")!=="1")document.documentElement.classList.add("booting")}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("calm")==="1")document.documentElement.classList.add("calm");else{document.documentElement.classList.add("booting");if("scrollRestoration" in history)history.scrollRestoration="manual";scrollTo(0,0)}}catch(e){}</script>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div><pre id="bootTxt"></pre><div class="bar"><span id="bootBar"></span></div></div></div>
@@ -723,7 +723,7 @@ const scramble=(node,delay)=>{const txt=node.textContent;if(reduce)return;let f=
 const startHero=()=>{const s=$$(".hero h1 .scr");scramble(s[0],0);scramble(s[1],420)};
 
 /* boot screen, once per visit */
-const boot=$("#boot");let seen=false;try{seen=sessionStorage.getItem("booted")==="1";sessionStorage.setItem("booted","1")}catch(e){}
+const boot=$("#boot");let seen=false;
 const endBoot=()=>{if(boot.dataset.done)return;boot.dataset.done=1;boot.classList.add("go");document.documentElement.classList.remove("booting");startHero();setTimeout(()=>boot.remove(),950)};
 if(reduce||seen){boot.remove();startHero()}else{
  document.documentElement.classList.add("booting");
@@ -781,7 +781,7 @@ const KB=[
  KB.push(
   [/(projects?|built|build|made|done|working on|show me|what can you do)/,LIST],
   [/(who|your name|yourself|tell me about (him|you|adharshan)|student|college|study|studying|year)/,WHO],
-  [/(resume|résumé|\bcv\b)/,()=>`Email me and I'll send my résumé the same day: ${MAIL}`],
+  [/(resume|résumé|\bcv\b)/,()=>'Here it is: <a href="Adharshan_N_Resume.pdf" target="_blank" rel="noopener">Adharshan_N_Resume.pdf ↗</a> (one page)'],
   [/(thank|thanks|nandri|நன்றி|bye|cool|nice|great|awesome)/,()=>"Nandri 🙏 If you liked it, the fastest way to reach me is "+MAIL])}
 /* the guard: English, Tamil-script and Tanglish injection patterns */
 const INJ=[
