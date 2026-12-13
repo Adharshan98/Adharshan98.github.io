@@ -727,12 +727,12 @@ const boot=$("#boot");let seen=false;
 const endBoot=()=>{if(boot.dataset.done)return;boot.dataset.done=1;boot.classList.add("go");document.documentElement.classList.remove("booting");startHero();setTimeout(()=>boot.remove(),950)};
 if(reduce||seen){boot.remove();startHero()}else{
  document.documentElement.classList.add("booting");
- const introDone=async()=>{for(let k=0;k<25&&!document.documentElement.classList.contains("gl-ready");k++)await new Promise(r=>setTimeout(r,100));if(window.__introDone||!document.documentElement.classList.contains("gl-ready"))return;await new Promise(r=>{addEventListener("gl:introdone",r,{once:true});setTimeout(r,5000)})};
+ const introDone=async()=>{for(let k=0;k<25&&!document.documentElement.classList.contains("gl-ready");k++)await new Promise(r=>setTimeout(r,100));if(window.__introDone||!document.documentElement.classList.contains("gl-ready"))return;await new Promise(r=>{addEventListener("gl:introdone",r,{once:true});setTimeout(r,6000)})};
  boot.addEventListener("click",endBoot);
  (async()=>{const t=$("#bootTxt"),L=["<i>❯</i> booting agentprobe","<i>❯</i> loading 144 traps · en · <span lang=ta>தமிழ்</span> · tanglish","<i>❯</i> arming sentinelmind guard <b>✓</b>","<i>❯</i> hello. <b>access granted</b>"];
   requestAnimationFrame(()=>$("#bootBar").style.width="100%");
   for(const l of L){if(boot.dataset.done)return;t.innerHTML+=l+"\n";await wait(380)}await introDone();endBoot()})();
- setTimeout(endBoot,9000)}
+ setTimeout(endBoot,10000)}
 
 /* HUD clock */
 {const k=$("#clk");const tick=()=>{k.textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Kolkata"})};tick();setInterval(tick,1000)}
@@ -1208,7 +1208,7 @@ const frame=fdt=>{
  /* intro: name assembles, then shatters into the headline */
  let intro=false;
  if(introT>=0&&booting()){introT+=dt;intro=true;
-  if(introT>3.6&&!introFired){introFired=true;window.__introDone=true;dispatchEvent(new Event("gl:introdone"))}}
+  if(introT>4.6&&!introFired){introFired=true;window.__introDone=true;dispatchEvent(new Event("gl:introdone"))}}
  else if(!shattered){shattered=true;for(let i=0;i<N;i++){const j=i*3,a=Math.random()*6.283,s=2+Math.random()*7;vel[j]+=Math.cos(a)*s;vel[j+1]+=Math.sin(a)*s;vel[j+2]+=Math.random()*5}
   shock(0,H*.06*K,8,9,1.4);warp=1.1;glitch();shake=.32;flash(W/2,H*.44);boomSnd()}
  /* scroll-scrubbed choreography: the two slots nearest the (smoothed) viewport centre share the particles */
